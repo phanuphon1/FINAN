@@ -34,6 +34,7 @@ small{font-size:12px;color:var(--ink2)}
 .grass{position:absolute;left:-15%;right:-15%;bottom:-70px;height:150px;border-radius:50% 50% 0 0/60% 60% 0 0;background:linear-gradient(180deg,#8be063,#4fbf46);box-shadow:inset 0 10px 0 #b3f08a}
 @keyframes drift{to{transform:translateX(40px)}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes wob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
 @keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes blink{50%{opacity:0}}
@@ -43,7 +44,7 @@ small{font-size:12px;color:var(--ink2)}
 
 /* ---------- Layout ---------- */
 #app{position:relative;z-index:1;max-width:480px;margin:0 auto;height:100dvh}
-.page{position:absolute;inset:0;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 18px) 18px 140px;display:none;scrollbar-width:none}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 18px) 18px 140px;display:none;scrollbar-width:none}
 .page::-webkit-scrollbar{display:none}
 .page.active{display:block;animation:pageIn .35s ease}
 .phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
@@ -69,6 +70,7 @@ button.clay:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,2
 .btn{height:46px;padding:0 18px;border-radius:23px;font-weight:700;font-size:15px;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.15)}
 .btn.green{--c:#4cc764}.btn.pink{--c:#ff6fa5}.btn.blue{--c:#4fa8ff}.btn.white{--c:#ffffff;color:var(--navy);text-shadow:none}
 .btn.full{width:100%}
+.btn:disabled{opacity:.45}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 16px}
 .minor{display:block;width:100%;padding:10px;margin-top:8px;font-size:13px;font-weight:700;color:var(--ink2);border-radius:14px}
 .minor.danger{color:#e0365e}
@@ -88,14 +90,37 @@ button.clay:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,2
 .seg button.on{color:#fff;background:linear-gradient(180deg,#ff9cc2,#ff6fa5);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 3px 0 #d94f86}
 .seg button.on[data-t=income]{background:linear-gradient(180deg,#7fdc8c,#46c35f);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 3px 0 #2f9b45}
 .seg button.on[data-t=saving]{background:linear-gradient(180deg,#8fc8ff,#4fa8ff);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 3px 0 #2f7fd0}
-.balance{--c:#ffd84d;position:relative;border-radius:28px;padding:16px 18px 18px;margin-bottom:18px;overflow:hidden;min-height:150px}
+.balance{--c:#ffd84d;position:relative;border-radius:28px;padding:16px 18px 18px;margin-bottom:18px;min-height:150px}
+.bl-main{position:relative;z-index:1}
 .bl-top{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#7a5a10}
 .eye{color:#7a5a10;display:grid;padding:2px}
 .big{font-size:clamp(32px,10vw,44px);font-weight:700;line-height:1.2;color:var(--navy);text-shadow:0 3px 0 rgba(255,255,255,.65);margin:4px 0 8px;padding-right:84px;white-space:nowrap}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;color:#fff;background:var(--green);box-shadow:0 3px 0 #2f9b45}
 .badge.down{background:#ff6b6b;box-shadow:0 3px 0 #d64545}
-.piggy{position:absolute;right:6px;bottom:4px;font-size:78px;line-height:1;filter:drop-shadow(0 6px 0 rgba(180,120,40,.25));animation:bob 3.6s ease-in-out infinite}
-.balance .mascot{position:absolute;right:66px;top:10px;width:36px;height:36px}
+.piggy{position:absolute;right:6px;bottom:4px;font-size:78px;line-height:1;filter:drop-shadow(0 6px 0 rgba(180,120,40,.25));animation:bob 3.6s ease-in-out infinite;cursor:pointer}
+.piggy.static{position:static;font-size:96px}
+.balance .mascot{position:absolute;right:66px;top:10px;width:36px;height:36px;cursor:pointer}
+/* custom decoration */
+.balance.has-img{margin:26px 0 32px}
+.balance.has-img .bl-main{max-width:54%}
+.balance.has-img .bl-top{flex-wrap:wrap;font-size:13px}
+.balance.has-img .big{padding-right:0;font-size:clamp(28px,9vw,40px)}
+.bdeco{--pos:translateY(-50%);--tilt:rotate(0deg);position:absolute;right:-10px;top:50%;width:min(46%,178px);aspect-ratio:1;transform:var(--pos) var(--tilt);z-index:2;cursor:pointer}
+.bdeco img{display:block;width:100%;height:100%}
+.bdeco.float{width:min(48%,188px)}
+.bdeco.float img{object-fit:contain;filter:drop-shadow(0 7px 0 rgba(150,100,20,.25)) drop-shadow(0 14px 14px rgba(60,40,10,.18));animation:bob 3.6s ease-in-out infinite}
+.bdeco.frame{--tilt:perspective(700px) rotateY(-12deg) rotate(6deg)}
+.bdeco .fr{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;border:5px solid #fff;background:#fff;
+  box-shadow:0 8px 0 #d6a91f,0 20px 26px rgba(90,60,10,.3);animation:wob 4s ease-in-out infinite}
+.bdeco .fr img{object-fit:cover}
+.bdeco .fr::after{content:'';position:absolute;inset:0;border-radius:23px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 28%,transparent 45%,transparent 75%,rgba(0,0,0,.12) 100%);
+  box-shadow:inset 0 -8px 12px rgba(0,0,0,.18),inset 0 5px 0 rgba(255,255,255,.45)}
+.dprev{--c:#ffd84d;height:200px;border-radius:24px;display:grid;place-items:center;margin:14px 0 12px}
+.dprev .bdeco{position:relative;right:auto;top:auto;width:140px;--pos:translateY(0)}
+.dinfo{text-align:center;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:10px}
+.upl{position:relative;overflow:hidden;margin-top:4px}
+.upl input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
 .tile{border-radius:24px;padding:12px 14px 14px;color:#fff;text-align:left;display:block}
 .tile .ti{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:6px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
@@ -304,7 +329,6 @@ button.clay:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,2
 #loader .ld{width:92px;height:92px;animation:jump .9s ease-in-out infinite}
 #loader .ld svg{width:100%;height:100%;overflow:visible}
 #loader b{font-size:26px;color:#fff;text-shadow:0 3px 0 #ff6fa5,0 6px 0 rgba(0,0,0,.08)}
-#loader small{color:var(--navy);font-weight:700}
 .sync{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:50%;z-index:30;display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:16px;font-size:12px;font-weight:700;color:var(--ink2);
   background:#fff;box-shadow:0 3px 0 #d7dcef;opacity:0;transform:translate(-50%,-12px);transition:.3s;pointer-events:none}
 .sync.show{opacity:1;transform:translate(-50%,0)}
@@ -313,7 +337,7 @@ button.clay:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,2
 </head>
 <body>
 
-<div id="loader"><div class="ld" data-coin="face"></div><b>เก็บเงินสนุกทุกวัน</b><small id="loadTxt">กำลังเชื่อมต่อ LINE...</small></div>
+<div id="loader"><div class="ld" data-coin="face"></div><b>เก็บเงินสนุกทุกวัน</b></div>
 <div class="sync" id="sync"><i></i>กำลังซิงก์</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -470,6 +494,7 @@ const greet=()=>{const h=new Date().getHours();return h<12?'สวัสดี�
 let KEY='ngw2_guest',S,profile={name:'มายด์',pic:'',uid:''},liffReady=false,booted=false;
 let hide=false,view='family',listFilter='all',listMember='all',listQuery='',statRange='7d';
 let F={type:'expense',amount:'0',cat:'house',date:todayS(),editId:null};
+let DECO=null,DECO_URL='',DRAFT=null;
 
 const ME=()=>S.me.userId;
 const inFam=()=>!!S.family;
@@ -558,7 +583,7 @@ function sync(action,payload,before){
   pending++;setSync();
   queue=queue.then(()=>api(action,payload)).catch(async err=>{
     console.error(action,err);
-    toast(err.message==='FORBIDDEN'?'แก้ได้เฉพาะรายการของตัวเองนะ 🔒':'ซิงก์ไม่สำเร็จ กำลังดึงข้อมูลล่าสุด 🥲');
+    toast(err.message==='FORBIDDEN'?'แก้ได้เฉพาะรายการของตัวเองนะ 🔒':'ซิงก์ไม่สำเร็จ ('+err.message+') กำลังดึงข้อมูลล่าสุด');
     try{S=normalize(await api('bootstrap'))}catch(e){if(before)S=before}
     cache();renderAll();
   }).finally(()=>{pending--;setSync()});
@@ -571,14 +596,82 @@ function reload(){
   queue=queue.then(async()=>{S=normalize(await api('bootstrap'));cache();renderAll();toast('ซิงก์ข้อมูลล่าสุดแล้ว ✨')})
     .catch(()=>toast('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้')).finally(()=>{pending--;setSync()});
 }
-const ERR={ALREADY_IN_FAMILY:'คุณอยู่ในครอบครัวอยู่แล้ว',NOT_FOUND_FAMILY:'ไม่พบครอบครัว ลิงก์อาจหมดอายุแล้ว',FAMILY_FULL:'ครอบครัวนี้สมาชิกเต็มแล้ว',FORBIDDEN:'ไม่มีสิทธิ์ทำรายการนี้',NO_FAMILY:'ยังไม่มีครอบครัว'};
-const errMsg=c=>ERR[c]||'เกิดข้อผิดพลาด ลองใหม่อีกครั้งนะ';
+const ERR={ALREADY_IN_FAMILY:'คุณอยู่ในครอบครัวอยู่แล้ว',NOT_FOUND_FAMILY:'ไม่พบครอบครัว ลิงก์อาจหมดอายุแล้ว',FAMILY_FULL:'ครอบครัวนี้สมาชิกเต็มแล้ว',
+  FORBIDDEN:'ไม่มีสิทธิ์ทำรายการนี้',NO_FAMILY:'ยังไม่มีครอบครัว',UNKNOWN_ACTION:'เซิร์ฟเวอร์ยังเป็นเวอร์ชันเก่า กรุณา Deploy Apps Script เวอร์ชันใหม่'};
+const errMsg=c=>ERR[c]||('เกิดข้อผิดพลาด: '+c);
 async function famCall(action,payload,msg){
   if(!(ONLINE&&liffReady)){toast('ฟีเจอร์ครอบครัวใช้ได้เมื่อเปิดผ่าน LINE 💚');return false}
   pending++;setSync();
   try{await queue;S=normalize(await api(action,payload));cache();renderAll();if(msg){toast(msg);burst()}return true}
   catch(e){toast(errMsg(e.message));return false}
   finally{pending--;setSync()}
+}
+
+/* ================= DECORATION IMAGE (เก็บในเครื่อง) ================= */
+const decoKey=()=>'deco_'+(profile.uid||'guest');
+const IDB={p:null,
+  open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('kepngern',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async run(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})},
+  get(k){return this.run('readonly',s=>s.get(k))},set(k,v){return this.run('readwrite',s=>s.put(v,k))},del(k){return this.run('readwrite',s=>s.delete(k))}};
+async function dbGet(k){try{return await IDB.get(k)}catch(e){try{return JSON.parse(localStorage.getItem(k))}catch(_){return null}}}
+async function dbSet(k,v){try{await IDB.set(k,v)}catch(e){localStorage.setItem(k,JSON.stringify(v))}}
+async function dbDel(k){try{await IDB.del(k)}catch(e){}try{localStorage.removeItem(k)}catch(e){}}
+const decoMode=d=>d.pick==='auto'?d.auto:d.pick;
+const decoTag=(src,m,click)=>`<div class="bdeco ${m}" ${click?`onclick="${click}"`:''}>${m==='frame'?`<div class="fr"><img src="${src}" alt=""></div>`:`<img src="${src}" alt="">`}</div>`;
+async function setDecoUrl(){
+  if(DECO_URL&&DECO_URL.startsWith('blob:'))URL.revokeObjectURL(DECO_URL);
+  DECO_URL='';if(!DECO||!DECO.src)return;
+  try{DECO_URL=URL.createObjectURL(await (await fetch(DECO.src)).blob())}catch(e){DECO_URL=DECO.src}
+}
+async function loadDeco(){DECO=await dbGet(decoKey());await setDecoUrl()}
+const readURL=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+function hasAlpha(img){
+  try{const w=Math.min(160,img.naturalWidth),h=Math.max(1,Math.round(img.naturalHeight*w/img.naturalWidth));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+    const d=x.getImageData(0,0,w,h).data;let t=0;for(let i=3;i<d.length;i+=4)if(d[i]<240)t++;return t>w*h*.01}catch(e){return false}
+}
+function shrink(img,max,alpha){
+  const r=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.round(img.naturalWidth*r),h=Math.round(img.naturalHeight*r);
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+  return alpha?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.9);
+}
+function openDeco(){DRAFT=DECO?{...DECO}:null;renderDeco()}
+function renderDeco(){
+  const d=DRAFT,m=d?decoMode(d):'';
+  modal(`<h3>🖼️ ภาพตกแต่งการ์ดยอดคงเหลือ</h3>
+  <small>รองรับ PNG และ GIF (ภาพเคลื่อนไหว) • ถ้าภาพไม่โปร่งแสง จะแสดงเป็นกรอบสี่เหลี่ยม 3D วางเฉียงให้อัตโนมัติ</small>
+  <div class="dprev clay">${d?decoTag(d.src,m,''):'<span class="piggy static">🐷</span>'}</div>
+  ${d?`<div class="dinfo">${d.auto==='float'?'✅ ตรวจพบภาพโปร่งแสง':'🖼️ ภาพไม่โปร่งแสง → กรอบ 3D'}${d.type==='image/gif'?' • GIF เคลื่อนไหว':''}</div>
+  <div class="seg" id="decoSeg">${[['auto','อัตโนมัติ'],['float','แบบลอย'],['frame','กรอบ 3D']].map(([k,l])=>`<button data-k="${k}" class="${d.pick===k?'on':''}">${l}</button>`).join('')}</div>`:''}
+  <label class="btn clay white full upl">📁 ${d?'เปลี่ยนรูป':'เลือกรูปจากเครื่อง'}<input type="file" accept="image/png,image/gif,image/jpeg,image/webp" onchange="pickDeco(this.files[0])"></label>
+  <button class="btn clay green full" style="margin-top:12px" onclick="saveDeco()" ${d?'':'disabled'}>บันทึก ✓</button>
+  ${DECO?'<button class="minor danger" onclick="resetDeco()">↺ กลับไปใช้ภาพเริ่มต้น (เหรียญ + หมู)</button>':''}
+  <small style="display:block;text-align:center;margin-top:8px">ภาพจะบันทึกไว้ในเครื่องนี้</small>`);
+  const s=$('#decoSeg');if(s)s.onclick=e=>{const b=e.target.closest('button');if(!b)return;DRAFT.pick=b.dataset.k;renderDeco();vib()};
+}
+async function pickDeco(file){
+  if(!file)return;
+  if(!/^image\/(png|gif|jpeg|webp)$/.test(file.type))return toast('รองรับไฟล์ PNG / GIF / JPG / WebP');
+  const isGif=file.type==='image/gif';
+  if(isGif&&file.size>4*1024*1024)return toast('ไฟล์ GIF ใหญ่เกิน 4MB ลองย่อขนาดก่อนนะ');
+  if(file.size>12*1024*1024)return toast('ไฟล์ใหญ่เกินไป');
+  try{
+    const raw=await readURL(file),img=await loadImg(raw),alpha=hasAlpha(img);
+    DRAFT={src:isGif?raw:shrink(img,640,alpha),auto:alpha?'float':'frame',pick:'auto',type:file.type};
+    renderDeco();
+  }catch(e){toast('เปิดไฟล์รูปไม่ได้ ลองไฟล์อื่นนะ')}
+}
+async function saveDeco(){
+  if(!DRAFT||!DRAFT.src)return;
+  try{await dbSet(decoKey(),DRAFT)}catch(e){return toast('พื้นที่ในเครื่องไม่พอ ลองใช้ไฟล์ที่เล็กลง')}
+  DECO=DRAFT;await setDecoUrl();closeModal();renderHome();showPage('home');burst();toast('เปลี่ยนภาพการ์ดแล้ว ✨');
+}
+async function resetDeco(){await dbDel(decoKey());DECO=null;DRAFT=null;await setDecoUrl();closeModal();renderHome();toast('กลับไปใช้ภาพเริ่มต้นแล้ว 🐷')}
+function fitBig(){
+  const el=document.querySelector('#home .balance.has-img .big');if(!el||!el.offsetParent)return;
+  el.style.fontSize='';let s=parseFloat(getComputedStyle(el).fontSize);
+  while(el.scrollWidth>el.clientWidth+1&&s>18){s--;el.style.fontSize=s+'px'}
 }
 
 /* ================= CHART HELPERS ================= */
@@ -612,7 +705,7 @@ function alerts(){
 function renderHome(){
   const n=new Date(),L=scopeTx(),cur=stats(inMonth(L,n)),prv=stats(inMonth(L,new Date(n.getFullYear(),n.getMonth()-1,1)));
   const ch=prv.bal?Math.round((cur.bal-prv.bal)/Math.abs(prv.bal)*100):null;
-  const recent=sortTx(L).slice(0,5),hasAlert=S.settings.alert&&alerts().length;
+  const recent=sortTx(L).slice(0,5),hasAlert=S.settings.alert&&alerts().length,custom=!!(DECO&&DECO_URL);
   $('#home').innerHTML=`
   <header class="hello">
     <button onclick="showPage('family')">${avatar(S.me)}</button>
@@ -620,12 +713,14 @@ function renderHome(){
     <button class="round" onclick="openAlerts()">${IC.bell}${hasAlert?'<i class="dot"></i>':''}</button>
   </header>
   ${inFam()?`<div class="seg" id="viewSeg"><button data-v="family" class="${view==='family'?'on':''}">👨‍👩‍👧 ครอบครัว</button><button data-v="me" class="${view==='me'?'on':''}">🙋 ของฉัน</button></div>`:''}
-  <section class="balance clay">
-    <div class="bl-top">ยอดคงเหลือ${famView()?'ครอบครัว':''} ☁️<button class="eye" onclick="hide=!hide;renderHome()">${hide?IC.eyeOff:IC.eye}</button></div>
-    <div class="big">${hide?'฿ ••••••':sbaht(cur.bal)}</div>
-    ${ch===null?`<small style="color:#7a5a10;font-weight:700">${thMonthL(n)}</small>`
-      :`<span class="badge ${ch<0?'down':''}">${ch<0?'▼':'▲'} ${Math.abs(ch)}%</span> <small style="color:#7a5a10;font-weight:700">จากเดือนที่แล้ว</small>`}
-    <span class="mascot">${coinSvg()}</span><span class="piggy">🐷</span>
+  <section class="balance clay ${custom?'has-img':''}">
+    <div class="bl-main">
+      <div class="bl-top">ยอดคงเหลือ${famView()?'ครอบครัว':''} ☁️<button class="eye" onclick="hide=!hide;renderHome()">${hide?IC.eyeOff:IC.eye}</button></div>
+      <div class="big">${hide?'฿ ••••••':sbaht(cur.bal)}</div>
+      ${ch===null?`<small style="color:#7a5a10;font-weight:700">${thMonthL(n)}</small>`
+        :`<span class="badge ${ch<0?'down':''}">${ch<0?'▼':'▲'} ${Math.abs(ch)}%</span> <small style="color:#7a5a10;font-weight:700">จากเดือนที่แล้ว</small>`}
+    </div>
+    ${custom?decoTag(DECO_URL,decoMode(DECO),'openDeco()'):`<span class="mascot" onclick="openDeco()">${coinSvg()}</span><span class="piggy" onclick="openDeco()">🐷</span>`}
   </section>
   <div class="duo">
     <button class="tile clay" style="--c:#4cc764" onclick="goList('income')"><span class="ti" style="color:#2f9b45">${IC.down}</span><small>รายรับ</small><b>${hide?'••••':baht(cur.inc)}</b><span class="sub">จาก ${cur.ni} รายการ</span></button>
@@ -638,6 +733,7 @@ function renderHome(){
   </div>`;
   const vs=$('#viewSeg');
   if(vs)vs.onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;localStorage.setItem('ngw_view',view);listMember='all';renderAll();vib()};
+  requestAnimationFrame(fitBig);
 }
 function familyCard(n){
   if(!inFam())return `<div class="card cta"><span class="big-emo">🏡</span><div style="flex:1"><b>ชวนครอบครัวมาเก็บเงินด้วยกัน</b><br><small>ส่งลิงก์เชิญทาง LINE เห็นรายรับรายจ่ายของบ้านในที่เดียว</small></div><button class="btn clay pink" onclick="showPage('family')">เริ่มเลย</button></div>`;
@@ -795,6 +891,7 @@ function renderFamily(){
     <div class="pstats"><div><b>🔥${streak()}</b><small>วันติดกัน</small></div><div><b>${new Set(mine.map(t=>t.date)).size}</b><small>วันที่บันทึก</small></div><div><b>${mine.length}</b><small>รายการของฉัน</small></div></div></div>
   ${fam}
   <div class="card menu">
+    <button class="mi" onclick="openDeco()"><span class="ic sm" style="--c:#ff9f43">🖼️</span><span>ภาพตกแต่งการ์ดยอดคงเหลือ</span>${IC.right}</button>
     <button class="mi" onclick="reload()"><span class="ic sm" style="--c:#4fa8ff">🔄</span><span>ซิงก์ข้อมูลล่าสุดจาก Sheet</span>${IC.right}</button>
     <button class="mi" onclick="shareSummary()"><span class="ic sm" style="--c:#4cc764">💬</span><span>แชร์สรุปเดือนนี้ไปแชท LINE</span>${IC.right}</button>
     <button class="mi" onclick="exportCSV()"><span class="ic sm" style="--c:#a47bff">📄</span><span>ส่งออกข้อมูล (CSV)</span>${IC.right}</button>
@@ -968,7 +1065,7 @@ async function exportCSV(){
 }
 
 /* ================= UI MISC ================= */
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
 function burst(){const em=['🪙','⭐','💖','✨'];for(let i=0;i<16;i++){const s=document.createElement('span');s.className='burst';s.textContent=em[i%4];
   const a=Math.PI*2*i/16,d=90+Math.random()*80;s.style.cssText=`left:50%;top:55%;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;font-size:${18+Math.random()*14}px`;
   document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
@@ -976,6 +1073,7 @@ function showPage(p){
   document.querySelectorAll('.page').forEach(e=>e.classList.toggle('active',e.id===p));
   document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.dataset.p===p));
   $('#'+p).scrollTop=0;vib(6);
+  if(p==='home')requestAnimationFrame(fitBig);
 }
 function renderAll(){renderHome();renderListGroups();renderStats();renderBudget();renderFamily()}
 function boot(){if(!booted){buildList();showPage('home');booted=true}renderAll();$('#loader').classList.add('hide')}
@@ -994,13 +1092,14 @@ function boot(){if(!booted){buildList();showPage('home');booted=true}renderAll()
     if(!$('#sheet').classList.contains('open')||document.activeElement.tagName==='INPUT')return;
     if(/^[0-9.]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('del');else if(e.key==='Enter')saveTx();else if(e.key==='Escape')closeAdd();
   });
+  window.addEventListener('resize',fitBig);
   view=localStorage.getItem('ngw_view')||'family';
 
   const ok=await initLiff();if(!ok)return;
   KEY='ngw2_'+(profile.uid||'guest');
+  await loadDeco();
   let local=null;try{local=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(ONLINE&&liffReady){
-    $('#loadTxt').textContent='กำลังโหลดข้อมูลจาก Google Sheet...';
     try{S=normalize(await api('bootstrap'))}
     catch(e){console.error(e);S=local?normalize(local):defaults();setTimeout(()=>toast('โหลดจากเซิร์ฟเวอร์ไม่สำเร็จ ใช้ข้อมูลในเครื่องชั่วคราว'),400)}
   }else{
